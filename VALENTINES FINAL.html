@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine? ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      background: #ffe6f0;
+      overflow: hidden; /* prevents scrollbars */
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    h1 {
+      font-size: 3em;
+      color: #ff3366;
+      margin-bottom: 50px;
+      text-shadow: 1px 1px 2px #fff;
+    }
+    
+    .button-container {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+	
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+      transition: left 0.2s, top 0.2s;
+    }
+    #yes {
+      background-color: #ff6699;
+      color: white;
+    }
+    #no {
+      background-color: #aaa;
+      color: white;
+    }
+    #no.moving {
+      position: fixed;
+    }
+    /* Heart animation */
+    .heart {
+      position: absolute;
+      color: #ff3366;
+      font-size: 24px;
+      animation: floatUp 3s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>CONGRATS IM YOUR VALENTINE ❤️</h1>
+  <div class="button-container">
+    <button id="yes" onclick="sayYes()">YES 💖</button>
+    <button id="no">no... 😢</button>
+  </div>
+  <script>
+    const noButton = document.getElementById("no");
+    let isMoving = false;
+    
+    noButton.addEventListener("mouseover", function() {
+      if (!isMoving) {
+        const rect = noButton.getBoundingClientRect();
+        noButton.classList.add('moving');
+        noButton.style.left = rect.left + "px";
+        noButton.style.top = rect.top + "px";
+        isMoving = true;
+      }
+      
+      const buttonWidth = noButton.offsetWidth;
+      const buttonHeight = noButton.offsetHeight;
+      const maxX = window.innerWidth - buttonWidth - 20;
+      const maxY = window.innerHeight - buttonHeight - 20;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+    });
+    
+	function sayYes() {
+		document.body.innerHTML = `
+		<div style="text-align: center;">
+			<h1 style="font-size: 3em; color: #ff3366; margin-bottom: 20px;">HEHE EZ I love you ❤️</h1>
+			<p style="font-size: 1.2em; color: #ff6699; font-style: italic;">lol cant flick haha hit ur shots kid</p>
+		</div>
+	`;
+	createHearts();
+	}
+    // If youre reading this I love you
+    function createHearts() {
+      for(let i = 0; i < 50; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = Math.random() * window.innerHeight + 'px';
+        heart.style.fontSize = (15 + Math.random() * 30) + 'px';
+        heart.style.animationDuration = (2 + Math.random() * 3) + 's';
+        heart.textContent = '❤️';
+        document.body.appendChild(heart);
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }
+    }
+  </script>
+</body>
+</html>
